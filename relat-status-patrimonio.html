@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Patrimônio</title>
+
+    <!-- Arquivo CSS -->
+    <link rel="stylesheet" href="css/relat-status-patrimonio.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Relatório de Patrimônio</h1>
+        <p>Controle de patrimônios operantes e não operantes</p>
+    </header>
+
+    <main>
+
+        <section class="resumo">
+
+            <div class="card">
+                <h3>Total de Patrimônios</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Operantes</h3>
+                <p id="operantes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Não Operantes</h3>
+                <p id="nao-operantes">0</p>
+            </div>
+
+        </section>
+
+        <section class="filtros">
+
+            <h2>Consultar Patrimônios</h2>
+
+            <input
+                type="text"
+                id="pesquisa"
+                placeholder="Pesquisar patrimônio..."
+            >
+
+            <select id="filtro-status">
+                <option value="">Todos os status</option>
+                <option value="Operante">Operante</option>
+                <option value="Não Operante">Não Operante</option>
+            </select>
+
+            <button onclick="window.print()">
+                Imprimir Relatório
+            </button>
+
+        </section>
+
+        <section class="tabela">
+
+            <h2>Lista de Patrimônios</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Patrimônio</th>
+                        <th>Localização</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista-patrimonios">
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <!-- Arquivo JavaScript -->
+    <script src="js/relat-status-patrimonio.js"></script>
+
+</body>
+</html>

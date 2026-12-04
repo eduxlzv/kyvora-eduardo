@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyvora — Gestão Preventiva e Telemetria de Ativos de TI</title>
+
+  <!-- Bootstrap v5.0.2 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+    crossorigin="anonymous"
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Folha de Estilos Externa -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Fundo Minimalista com Grade Tecnológica -->
+  <div class="kyvora-bg-grid" aria-hidden="true"></div>
+  <div class="kyvora-bg-glow" aria-hidden="true"></div>
+
+  <!-- Navegação Minimalista (Botão Entrar no Canto Superior Esquerdo) -->
+  <header class="kyvora-navbar sticky-top">
+    <div class="container py-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <!-- Canto Superior Esquerdo: Botão Entrar + Marca -->
+        <div class="d-flex align-items-center">
+          <button
+            type="button"
+            class="btn btn-kyvora-login me-3"
+            data-bs-toggle="modal"
+            data-bs-target="#loginModal"
+            id="btnOpenLogin"
+          >
+            <span class="login-dot me-2"></span>
+            Entrar
+          </button>
+
+          <a href="#topo" class="kyvora-brand text-decoration-none d-flex align-items-center">
+            <span class="brand-mark me-2">K</span>
+            <span class="brand-text">KYVORA</span>
+          </a>
+        </div>
+
+        <!-- Links de Navegação Minimalistas -->
+        <nav class="d-none d-md-flex align-items-center" aria-label="Navegação principal">
+          <a href="#problema-solucao" class="nav-link-kyvora px-3">Visão Geral</a>
+          <a href="#gestor-educacional" class="nav-link-kyvora px-3">Gestão Educacional</a>
+          <a href="#adequacao-perfis" class="nav-link-kyvora px-3">Perfis de Uso</a>
+          <span class="kyvora-status-pill ms-3">
+            <span class="pulse-indicator me-2"></span>IA Ativa
+          </span>
+        </nav>
+
+        <!-- Menu Mobile -->
+        <button
+          class="btn btn-outline-light btn-sm d-md-none border-secondary"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mobileMenu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          Menu
+        </button>
+      </div>
+
+      <!-- Menu Mobile Colapsável -->
+      <div class="collapse d-md-none mt-3" id="mobileMenu">
+        <div class="kyvora-card p-3">
+          <a href="#problema-solucao" class="d-block nav-link-kyvora py-2">Visão Geral</a>
+          <a href="#gestor-educacional" class="d-block nav-link-kyvora py-2">Gestão Educacional</a>
+          <a href="#adequacao-perfis" class="d-block nav-link-kyvora py-2">Perfis de Uso</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- SEÇÃO HERO -->
+    <section class="kyvora-hero py-5">
+      <div class="container py-lg-4">
+        <div class="row align-items-center">
+          <!-- Coluna Esquerda: Proposta de Valor -->
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <div class="kyvora-eyebrow mb-3">
+              TELEMETRIA PREVENTIVA &amp; INTELIGÊNCIA ARTIFICIAL
+            </div>
+
+            <h1 class="kyvora-title mb-4">
+              Previsibilidade total sobre o parque tecnológico da sua <span class="text-cyan">unidade educacional</span>.
+            </h1>
+
+            <p class="kyvora-subtitle mb-4">
+              O <strong>Kyvora</strong> consolida dados contínuos de hardware, antecipa falhas críticas com IA generativa e traduz métricas técnicas em decisões claras sobre operância, manutenção e adequação para cada curso.
+            </p>
+
+            <div class="d-flex flex-wrap align-items-center">
+              <button
+                type="button"
+                class="btn btn-kyvora-primary me-3 mb-2"
+                data-bs-toggle="modal"
+                data-bs-target="#loginModal"
+              >
+                Acessar Painel do Gestor
+              </button>
+              <a href="#adequacao-perfis" class="btn btn-kyvora-ghost mb-2">
+                Simular Adequação de Máquina
+              </a>
+            </div>
+
+            <!-- Indicadores Rápidos -->
+            <div class="row mt-5 pt-3 border-top border-kyvora">
+              <div class="col-4">
+                <div class="metric-mini-value text-ok">94,2%</div>
+                <div class="metric-mini-label">Ativos Operantes</div>
+              </div>
+              <div class="col-4">
+                <div class="metric-mini-value text-cyan">-68%</div>
+                <div class="metric-mini-label">Paradas Não Planejadas</div>
+              </div>
+              <div class="col-4">
+                <div class="metric-mini-value text-warn">72h</div>
+                <div class="metric-mini-label">Antecipação de Falhas</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Painel Interativo de Telemetria Simulada -->
+          <div class="col-lg-6">
+            <div class="kyvora-card kyvora-telemetry-panel p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-kyvora">
+                <div>
+                  <span class="mono-tag d-block">TELEMETRIA EM TEMPO REAL</span>
+                  <h2 class="h6 mb-0 text-white fw-semibold" id="telemetryAssetName">
+                    LAB-DESIGN-04 • Estação Gráfica
+                  </h2>
+                </div>
+                <span class="badge-kyvora badge-warn" id="telemetryStatusBadge">
+                  Atenção Preventiva
+                </span>
+              </div>
+
+              <!-- Seletor de Estação Simulada -->
+              <div class="mb-4">
+                <label for="assetSelector" class="form-label small text-muted-kyvora mb-1">
+                  Selecionar patrimônio monitorado:
+                </label>
+                <select class="form-select form-select-sm kyvora-select" id="assetSelector">
+                  <option value="labDesign" selected>PAT-2041 — Lab. Design Gráfico (Estação 04)</option>
+                  <option value="labDev">PAT-1089 — Lab. Engenharia de Software (Estação 12)</option>
+                  <option value="secretaria">PAT-0512 — Secretaria Acadêmica (Terminal 02)</option>
+                </select>
+              </div>
+
+              <!-- Barras de Telemetria -->
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted-kyvora">Temperatura CPU / GPU</span>
+                  <span class="mono-value" id="metricTempText">84°C (Elevada)</span>
+                </div>
+                <div class="progress kyvora-progress">
+                  <div
+                    class="progress-bar bg-warn-kyvora"
+                    id="metricTempBar"
+                    role="progressbar"
+                    style="width: 84%"
+                    aria-valuenow="84"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted-kyvora">Carga Média de Processamento (CPU)</span>
+                  <span class="mono-value" id="metricCpuText">76%</span>
+                </div>
+                <div class="progress kyvora-progress">
+                  <div
+                    class="progress-bar bg-cyan-kyvora"
+                    id="metricCpuBar"
+                    role="progressbar"
+                    style="width: 76%"
+                    aria-valuenow="76"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="text-muted-kyvora">Saúde do Armazenamento (SSD NVMe)</span>
+                  <span class="mono-value" id="metricDiskText">91% Íntegro</span>
+                </div>
+                <div class="progress kyvora-progress">
+                  <div
+                    class="progress-bar bg-ok-kyvora"
+                    id="metricDiskBar"
+                    role="progressbar"
+                    style="width: 91%"
+                    aria-valuenow="91"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Diagnóstico da IA Generativa -->
+              <div class="kyvora-ai-box p-3">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="ai-label">DIAGNÓSTICO PREDITIVO • KYVORA IA</span>
+                  <button type="button" class="btn btn-xs-kyvora" id="btnSimulateCycle">
+                    Atualizar Leitura
+                  </button>
+                </div>
+                <p class="small mb-2 text-light-kyvora" id="aiDiagnosisText">
+                  Padrão de aquecimento contínuo acima de 82°C durante renderização. Risco de thermal throttling em até 5 dias letivos.
+                </p>
+                <div class="small text-cyan fw-medium" id="aiActionPlan">
+                  Plano sugerido: Limpeza preventiva do sistema de arrefecimento e troca de pasta térmica agendada fora do horário de aula.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: O PROBLEMA VS A SOLUÇÃO -->
+    <section id="problema-solucao" class="py-5">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-lg-8">
+            <div class="kyvora-eyebrow mb-2">ESCOPO DO PRODUTO</div>
+            <h2 class="h3 text-white fw-semibold">Do suporte reativo à gestão preditiva educacional</h2>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Card O Problema -->
+          <div class="col-md-6 mb-4">
+            <div class="kyvora-card h-100 p-4 border-left-danger">
+              <div class="d-flex align-items-center mb-3">
+                <span class="badge-kyvora badge-danger me-2">O Problema</span>
+                <span class="small text-muted-kyvora">Cenário Tradicional sem Monitoramento</span>
+              </div>
+              <h3 class="h5 text-white mb-3">Cegueira operacional e interrupções em sala de aula</h3>
+              <ul class="kyvora-list mb-0">
+                <li>Falta de monitoramento contínuo gera falhas inesperadas de hardware e perda de dados acadêmicos.</li>
+                <li>Custos elevados com manutenção corretiva emergencial e substituição prematura de peças.</li>
+                <li>Gestores de unidades educacionais não sabem quais computadores estão operantes antes do início das aulas.</li>
+                <li>Ausência de visibilidade clara sobre o real desempenho de cada máquina do patrimônio.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card A Solução -->
+          <div class="col-md-6 mb-4">
+            <div class="kyvora-card h-100 p-4 border-left-cyan">
+              <div class="d-flex align-items-center mb-3">
+                <span class="badge-kyvora badge-ok me-2">A Solução Kyvora</span>
+                <span class="small text-muted-kyvora">Telemetria + IA Generativa</span>
+              </div>
+              <h3 class="h5 text-white mb-3">Antecipação de falhas e clareza para tomada de decisão</h3>
+              <ul class="kyvora-list mb-0">
+                <li>Consolidação contínua de temperatura, carga de CPU e integridade de disco em painel único.</li>
+                <li>IA generativa identifica padrões de desgaste e entrega planos de ação preventivos e corretivos estruturados.</li>
+                <li>Visão executiva imediata de computadores operantes, em atenção e não operantes por laboratório.</li>
+                <li>Classificação automática da capacidade técnica da máquina para perfis como Design Gráfico e Desenvolvimento.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: GESTOR DE UNIDADE EDUCACIONAL (OPERÂNCIA & MANUTENÇÕES) -->
+    <section id="gestor-educacional" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+          <div>
+            <div class="kyvora-eyebrow mb-2">VISÃO DO GESTOR EDUCACIONAL</div>
+            <h2 class="h3 text-white fw-semibold mb-0">Operância de Patrimônios e Histórico de Manutenções</h2>
+          </div>
+
+          <!-- Filtro de Status -->
+          <div class="btn-group mt-3 mt-md-0" role="group" aria-label="Filtrar patrimônios">
+            <button type="button" class="btn btn-kyvora-filter active" data-filter="todos">Todos (6)</button>
+            <button type="button" class="btn btn-kyvora-filter" data-filter="operante">Operantes (4)</button>
+            <button type="button" class="btn btn-kyvora-filter" data-filter="inoperante">Não Operantes (2)</button>
+          </div>
+        </div>
+
+        <!-- Resumo em 3 Cards -->
+        <div class="row mb-4">
+          <div class="col-md-4 mb-3">
+            <div class="kyvora-card p-3 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small text-muted-kyvora">Computadores Operantes</div>
+                <div class="h4 text-white mb-0 mt-1">114 <span class="small text-ok fw-normal">unidades</span></div>
+              </div>
+              <span class="status-circle status-bg-ok">OK</span>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="kyvora-card p-3 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small text-muted-kyvora">Não Operantes / Em Bancada</div>
+                <div class="h4 text-white mb-0 mt-1">07 <span class="small text-danger-kyvora fw-normal">unidades</span></div>
+              </div>
+              <span class="status-circle status-bg-danger">!</span>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="kyvora-card p-3 d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small text-muted-kyvora">Manutenções Concluídas (Mês)</div>
+                <div class="h4 text-white mb-0 mt-1">19 <span class="small text-cyan fw-normal">preventivas</span></div>
+              </div>
+              <span class="status-circle status-bg-cyan">IA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de Patrimônios e Manutenções -->
+        <div class="kyvora-card p-4">
+          <div class="table-responsive">
+            <table class="table kyvora-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Patrimônio</th>
+                  <th>Ambiente / Laboratório</th>
+                  <th>Status Operacional</th>
+                  <th>Última Manutenção Realizada</th>
+                  <th>Aptidão Principal</th>
+                </tr>
+              </thead>
+              <tbody id="patrimonioTableBody">
+                <tr data-status="operante">
+                  <td class="mono-value text-white">PAT-2041</td>
+                  <td>Lab. Criação Digital 01</td>
+                  <td><span class="badge-kyvora badge-ok">Operante</span></td>
+                  <td>14/05/2025 — Calibração térmica e limpeza preventiva</td>
+                  <td>Design Gráfico &amp; Edição 3D</td>
+                </tr>
+                <tr data-status="operante">
+                  <td class="mono-value text-white">PAT-1089</td>
+                  <td>Lab. Engenharia de Software</td>
+                  <td><span class="badge-kyvora badge-ok">Operante</span></td>
+                  <td>09/05/2025 — Upgrade RAM 32GB e revisão SSD</td>
+                  <td>Desenvolvimento de Software</td>
+                </tr>
+                <tr data-status="inoperante">
+                  <td class="mono-value text-white">PAT-2048</td>
+                  <td>Lab. Criação Digital 02</td>
+                  <td><span class="badge-kyvora badge-danger">Não Operante</span></td>
+                  <td>Em andamento — Substituição de fonte ATX (previsão 24h)</td>
+                  <td>Aguardando retorno à bancada</td>
+                </tr>
+                <tr data-status="operante">
+                  <td class="mono-value text-white">PAT-1104</td>
+                  <td>Lab. Algoritmos e Dados</td>
+                  <td><span class="badge-kyvora badge-ok">Operante</span></td>
+                  <td>02/05/2025 — Atualização de BIOS e Docker Engine</td>
+                  <td>Desenvolvimento de Software</td>
+                </tr>
+                <tr data-status="inoperante">
+                  <td class="mono-value text-white">PAT-0892</td>
+                  <td>Biblioteca Central — Consulta</td>
+                  <td><span class="badge-kyvora badge-danger">Não Operante</span></td>
+                  <td>Em andamento — Falha crítica SSD detectada pela IA</td>
+                  <td>Indisponível para uso</td>
+                </tr>
+                <tr data-status="operante">
+                  <td class="mono-value text-white">PAT-0512</td>
+                  <td>Secretaria Acadêmica</td>
+                  <td><span class="badge-kyvora badge-ok">Operante</span></td>
+                  <td>28/04/2025 — Otimização de sistema operacional</td>
+                  <td>Uso Administrativo &amp; Web</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: ADEQUAÇÃO POR PERFIL PROFISSIONAL -->
+    <section id="adequacao-perfis" class="py-5">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-lg-8">
+            <div class="kyvora-eyebrow mb-2">INTELIGÊNCIA DE CAPACIDADE TÉCNICA</div>
+            <h2 class="h3 text-white fw-semibold">O computador atende às exigências de cada área?</h2>
+            <p class="text-muted-kyvora mb-0">
+              O Kyvora cruza especificações de hardware e telemetria real para responder ao gestor educacional se cada máquina suporta cargas pesadas de ensino.
+            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Card 1: Design Gráfico -->
+          <div class="col-lg-4 mb-4">
+            <div class="kyvora-card h-100 p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="mono-tag">PERFIL • CRIAÇÃO</span>
+                <span class="badge-kyvora badge-ok">Atende Plenamente</span>
+              </div>
+              <h3 class="h5 text-white mb-2">Profissionais de Design Gráfico</h3>
+              <p class="small text-muted-kyvora mb-3">
+                Avaliação para suítes Adobe Creative Cloud, renderização vetorial, tratamento de imagem em alta resolução e modelagem leve.
+              </p>
+              <div class="kyvora-spec-box p-3 mt-auto">
+                <div class="small text-white fw-medium mb-2">Requisitos Validados pelo Kyvora:</div>
+                <ul class="kyvora-mini-specs mb-0">
+                  <li>GPU Dedicada 6GB+ VRAM com temperatura estável</li>
+                  <li>16GB a 32GB RAM em Dual Channel</li>
+                  <li>SSD NVMe com leitura &gt; 3.000 MB/s</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Desenvolvimento de Software -->
+          <div class="col-lg-4 mb-4">
+            <div class="kyvora-card h-100 p-4 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="mono-tag">PERFIL • ENGENHARIA</span>
+                <span class="badge-kyvora badge-ok">Atende Plenamente</span>
+              </div>
+              <h3 class="h5 text-white mb-2">Desenvolvimento de Software</h3>
+              <p class="small text-muted-kyvora mb-3">
+                Avaliação para compilação contínua, contêineres Docker, máquinas virtuais, IDEs modernas e bancos de dados locais.
+              </p>
+              <div class="kyvora-spec-box p-3 mt-auto">
+                <div class="small text-white fw-medium mb-2">Requisitos Validados pelo Kyvora:</div>
+                <ul class="kyvora-mini-specs mb-0">
+                  <li>CPU Multi-Core (8+ threads) sem throttling</li>
+                  <li>32GB RAM para virtualização simultânea</li>
+                  <li>Saúde de escrita do SSD acima de 85%</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Simulador Interativo de Diagnóstico -->
+          <div class="col-lg-4 mb-4">
+            <div class="kyvora-card h-100 p-4 d-flex flex-column border-left-cyan">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="mono-tag">SIMULADOR DE APTIDÃO</span>
+                <span class="badge-kyvora badge-warn" id="simResultBadge">Análise Rápida</span>
+              </div>
+              <h3 class="h5 text-white mb-2">Verificar Hardware da Unidade</h3>
+              <p class="small text-muted-kyvora mb-3">
+                Escolha uma configuração típica da escola para ver o parecer instantâneo do Kyvora:
+              </p>
+
+              <div class="mb-3">
+                <select class="form-select form-select-sm kyvora-select" id="hardwareProfileSelect">
+                  <option value="high">Core i7 • 32GB RAM • RTX 3060 • SSD NVMe</option>
+                  <option value="mid" selected>Core i5 • 16GB RAM • Vídeo Integrado • SSD</option>
+                  <option value="entry">Core i3 • 8GB RAM • HD Mecânico</option>
+                </select>
+              </div>
+
+              <div class="kyvora-ai-box p-3 mt-auto" id="simResultBox">
+                <div class="small fw-semibold text-white mb-1" id="simResultTitle">
+                  Atende Desenvolvimento Web; Limitado para Design 3D
+                </div>
+                <p class="small text-light-kyvora mb-0" id="simResultDesc">
+                  Suporta IDEs, bancos de dados e editores vetoriais leves. Para renderização gráfica pesada, recomenda-se alocação no Lab. Criação Digital.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ MINIMALISTA -->
+  <footer class="kyvora-footer py-4 mt-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <div class="small text-muted-kyvora mb-2 mb-md-0">
+          <strong class="text-white">KYVORA</strong> — Plataforma de Monitoramento Preventivo e Telemetria de Ativos de TI.
+        </div>
+        <div class="small text-muted-kyvora">
+          Bootstrap v5.0.2 • Arquitetura Modular
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE ACESSO (BOTÃO ENTRAR) -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content kyvora-modal">
+        <div class="modal-header border-bottom border-kyvora">
+          <div>
+            <span class="mono-tag d-block">AUTENTICAÇÃO SEGURA</span>
+            <h5 class="modal-title text-white" id="loginModalLabel">Entrar no Kyvora</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <form id="kyvoraLoginForm" novalidate>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="loginPerfil" class="form-label small text-muted-kyvora">Perfil de Acesso</label>
+              <select class="form-select kyvora-select" id="loginPerfil">
+                <option value="gestor">Gestor de Unidade Educacional</option>
+                <option value="tecnico">Analista / Suporte de TI</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label small text-muted-kyvora">E-mail Institucional</label>
+              <input
+                type="email"
+                class="form-control kyvora-input"
+                id="loginEmail"
+                placeholder="gestor@unidade.edu.br"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="loginSenha" class="form-label small text-muted-kyvora">Senha</label>
+              <input
+                type="password"
+                class="form-control kyvora-input"
+                id="loginSenha"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="alert alert-info py-2 px-3 small d-none kyvora-alert" id="loginFeedback" role="alert"></div>
+          </div>
+          <div class="modal-footer border-top border-kyvora">
+            <button type="button" class="btn btn-kyvora-ghost btn-sm" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-kyvora-primary btn-sm">Acessar Plataforma</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap v5.0.2 Bundle JS (inclui Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Script Externo do Projeto -->
+  <script src="js/script.js"></script>
+</body>
+</html>
