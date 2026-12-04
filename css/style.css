@@ -1,0 +1,237 @@
+:root {
+    /* Cores Principais */
+    --bg-primary: #1B2A3E;
+    --brand-primary: #22364E;
+    --brand-hover: #162436;
+    --accent-link: #1D63B8;
+  
+    /* Superfícies e Bordas */
+    --surface-card: #FFFFFF;
+    --border-input: #D9D9D9;
+    --border-focus: #1D63B8;
+  
+    /* Tipografia */
+    --text-heading: #22364E;
+    --text-label: #333333;
+    --text-placeholder: #8C8C8C;
+    --text-on-dark: #FFFFFF;
+  
+    /* Sombras */
+    --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.25);
+  
+    /* Paleta Complementar Refinada (Alto Contraste) */
+    --bg-gradient-top: #263B56;
+    --surface-soft: #F4F7FB;
+    --surface-metric: #F8FAFD;
+    --accent-cyan: #2589BD;
+    --accent-cyan-soft: rgba(37, 137, 189, 0.14);
+    --border-subtle: #E2E8F0;
+  }
+  
+  /* Base */
+  body.kyvora-body {
+    background: linear-gradient(180deg, var(--bg-gradient-top) 0%, var(--bg-primary) 260px, var(--bg-primary) 100%);
+    color: var(--text-label);
+    min-height: 100vh;
+  }
+  
+  /* Navbar */
+  .kyvora-navbar {
+    background-color: var(--brand-primary);
+    border-bottom: 2px solid var(--accent-link);
+  }
+  
+  .kyvora-navbar .navbar-brand,
+  .kyvora-navbar .nav-link {
+    color: var(--text-on-dark);
+  }
+  
+  .kyvora-navbar .nav-link {
+    opacity: 0.85;
+    border-radius: 6px;
+    padding: 0.45rem 0.85rem !important;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+  }
+  
+  .kyvora-navbar .nav-link:hover,
+  .kyvora-navbar .nav-link.active {
+    opacity: 1;
+    background-color: rgba(29, 99, 184, 0.35);
+    color: var(--text-on-dark);
+  }
+  
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background-color: var(--accent-link);
+    color: var(--text-on-dark);
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* Cabeçalho Superior em Fundo Escuro */
+  .kyvora-header-box {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  
+  .kyvora-page-title {
+    color: var(--text-on-dark);
+  }
+  
+  .kyvora-page-subtitle {
+    color: #CBD5E1;
+  }
+  
+  .kyvora-badge-mode {
+    background-color: var(--accent-cyan-soft);
+    color: #7DD3FC;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    border-radius: 999px;
+  }
+  
+  /* Card Principal */
+  .kyvora-card {
+    background-color: var(--surface-card);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  /* Títulos de Secção e Labels */
+  .kyvora-section-title {
+    color: var(--text-heading);
+    font-weight: 700;
+    border-bottom: 2px solid var(--surface-soft);
+    display: flex;
+    align-items: center;
+  }
+  
+  .kyvora-section-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+    background-color: var(--accent-link);
+    margin-right: 10px;
+  }
+  
+  .kyvora-label {
+    color: var(--text-label);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  /* Inputs, Selects e Textarea */
+  .kyvora-input {
+    border: 1px solid var(--border-input);
+    background-color: var(--surface-card);
+    color: var(--text-label);
+    border-radius: 7px;
+    padding: 0.58rem 0.8rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  
+  .kyvora-input::placeholder {
+    color: var(--text-placeholder);
+  }
+  
+  .kyvora-input:hover {
+    border-color: #B8C4D4;
+  }
+  
+  .kyvora-input:focus {
+    border-color: var(--border-focus);
+    background-color: var(--surface-card);
+    color: var(--text-label);
+    box-shadow: 0 0 0 0.22rem rgba(29, 99, 184, 0.18);
+  }
+  
+  /* Caixas de Telemetria */
+  .kyvora-metric-box {
+    background-color: var(--surface-metric);
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .kyvora-metric-value {
+    color: var(--accent-link);
+  }
+  
+  /* Caixas de Seleção de Perfil */
+  .kyvora-check-box {
+    border: 1px solid var(--border-input);
+    background-color: var(--surface-soft);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  
+  .kyvora-check-box:hover {
+    border-color: var(--border-focus);
+    background-color: #EBF3FD;
+  }
+  
+  .form-check-input:checked {
+    background-color: var(--accent-link);
+    border-color: var(--accent-link);
+  }
+  
+  /* Rodapé de Ações */
+  .kyvora-footer-actions {
+    border-top: 1px solid var(--border-subtle);
+  }
+  
+  /* Botões */
+  .kyvora-btn-primary {
+    background-color: var(--accent-link);
+    border-color: var(--accent-link);
+    color: var(--text-on-dark);
+    border-radius: 7px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+  
+  .kyvora-btn-primary:hover,
+  .kyvora-btn-primary:focus {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--text-on-dark);
+  }
+  
+  .kyvora-btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--brand-primary);
+    color: var(--text-heading);
+    border-radius: 7px;
+    font-weight: 600;
+  }
+  
+  .kyvora-btn-outline:hover {
+    background-color: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: var(--text-on-dark);
+  }
+  
+  .kyvora-btn-ghost {
+    background-color: var(--surface-soft);
+    border: 1px solid var(--border-input);
+    color: var(--text-label);
+    border-radius: 7px;
+    font-weight: 500;
+  }
+  
+  .kyvora-btn-ghost:hover {
+    background-color: #E5ECF5;
+    color: var(--text-heading);
+  }
+  
+  /* Links */
+  a.kyvora-link {
+    color: var(--accent-link);
+    text-decoration: none;
+  }
+  
+  a.kyvora-link:hover {
+    text-decoration: underline;
+  }
